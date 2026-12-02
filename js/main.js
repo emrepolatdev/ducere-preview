@@ -1,5 +1,21 @@
 /* Ducere landing: motion, scroll choreography, mini-UIs */
 (() => {
+  const notice = document.querySelector('.cookie-notice');
+  const preference = 'ducere_cookie_notice=acknowledged';
+  if (document.cookie.split(';').some((cookie) => cookie.trim() === preference)) return;
+
+  setTimeout(() => notice.classList.add('show'), 2600);
+  notice.querySelectorAll('[data-cookie-dismiss]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const path = new URL('.', location.href).pathname;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = preference + '; Path=' + path + '; Max-Age=15552000; SameSite=Lax' + secure;
+      notice.classList.remove('show');
+    });
+  });
+})();
+
+(() => {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;

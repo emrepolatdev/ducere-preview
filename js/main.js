@@ -338,19 +338,6 @@
   $$('.cell, #term').forEach((el) => inIO.observe(el));
   $$('#term .ln').forEach((l, i) => l.style.transitionDelay = (0.3 + i * 0.45) + 's');
 
-  /* ---------- Template credit badge ---------- */
-  // Ephemeral dismissal state tracked via sessionStorage; dismissals persist across page navigations within session
-  const promo = $('#promo');
-  if (promo) {
-    let hidden = false;
-    try { hidden = sessionStorage.getItem('lumen-promo') === '0'; } catch (e) {}
-    if (!hidden) setTimeout(() => promo.classList.add('show'), 2600);
-    $('.promo-x', promo).addEventListener('click', () => {
-      promo.classList.add('gone');
-      try { sessionStorage.setItem('lumen-promo', '0'); } catch (e) {}
-    });
-  }
-
   /* ---------- Spend counter ---------- */
   const spend = $('#spend');
 
